@@ -34,6 +34,6 @@ Si existe un workspace con AGENTS.md en los directorios padre, leerlo explícita
 ## Ramas, checks y automatización
 
 - `dev` es la rama de trabajo: `feat/*` y `fix/*` salen de `dev`; `release/X.Y.Z` va a `main`.
-- `dev` y `main` se actualizan por PR con merge commit y los checks `verify` y `branch-policy`; CodeRabbit revisa como integración externa. Sin push directo, force-push ni borrado.
+- `dev` y `main` se actualizan por PR con merge commit y los checks `verify` y `branch-policy`. Sin push directo, force-push ni borrado.
 - `sync-dev.yml` abre `fix/sync-main-<sha>` hacia `dev` con auto-merge. Requiere el secret `DEV_SYNC_PAT`.
 - No hay `release.yml` ni despliegue: el proyecto todavía no declara una versión ni publica nada. Agregarlos cuando exista una.
