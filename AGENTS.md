@@ -30,3 +30,10 @@ Si existe un workspace con AGENTS.md en los directorios padre, leerlo explícita
 - Cerrar un contexto acotado antes de abrir varios agregados incompletos.
 - Preferir intención/contrato, pruebas y una vertical slice completa.
 - Decisiones estables de colaboración van aquí; coordinación de la sesión sigue el contexto disponible.
+
+## Ramas, checks y automatización
+
+- `dev` es la rama de trabajo: `feat/*` y `fix/*` salen de `dev`; `release/X.Y.Z` va a `main`.
+- `dev` y `main` se actualizan por PR con merge commit y los checks `verify` y `branch-policy`; CodeRabbit revisa como integración externa. Sin push directo, force-push ni borrado.
+- `sync-dev.yml` abre `fix/sync-main-<sha>` hacia `dev` con auto-merge. Requiere el secret `DEV_SYNC_PAT`.
+- No hay `release.yml` ni despliegue: el proyecto todavía no declara una versión ni publica nada. Agregarlos cuando exista una.
